@@ -1,0 +1,15 @@
+name: secret-scan-ggshield
+on: [push, pull_request]
+jobs:
+  ggshield:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ggshield
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install ggshield
+      - name: Scan
+        run: ggshield secret scan repo .
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
